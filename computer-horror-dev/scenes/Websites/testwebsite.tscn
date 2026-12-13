@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://cy2e5bdbgncu7"]
+
+[ext_resource type="Script" uid="uid://cwc0ox5jutam2" path="res://scripts/windowApplicationsScripts/websitefunctions.gd" id="1_fsg4u"]
+[ext_resource type="Script" uid="uid://cav63p5cx4kr5" path="res://scripts/windowApplicationsScripts/websitetextlabels.gd" id="2_ki5sd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ki5sd"]
+
+[node name="TestWebsite" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_fsg4u")
+link = "testwebsite"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+theme_override_font_sizes/normal_font_size = 128
+theme_override_font_sizes/bold_font_size = 128
+theme_override_font_sizes/bold_italics_font_size = 128
+theme_override_font_sizes/italics_font_size = 128
+theme_override_font_sizes/mono_font_size = 128
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ki5sd")
+bbcode_enabled = true
+text = "Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+Sebastian is a bum
+"
+fit_content = true
+scroll_active = false
+meta_underlined = false
+selection_enabled = true
+script = ExtResource("2_ki5sd")

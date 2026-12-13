@@ -1,0 +1,85 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnflv1d651id"]
+
+[ext_resource type="Script" uid="uid://cwc0ox5jutam2" path="res://scripts/windowApplicationsScripts/websitefunctions.gd" id="1_2js78"]
+[ext_resource type="Script" uid="uid://cav63p5cx4kr5" path="res://scripts/windowApplicationsScripts/websitetextlabels.gd" id="2_ny0ad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ki5sd"]
+
+[node name="StartPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_2js78")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer/MarginContainer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 2
+theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+theme_override_font_sizes/normal_font_size = 80
+theme_override_font_sizes/bold_font_size = 128
+theme_override_font_sizes/bold_italics_font_size = 128
+theme_override_font_sizes/italics_font_size = 128
+theme_override_font_sizes/mono_font_size = 128
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ki5sd")
+bbcode_enabled = true
+text = "welcome to the _____ browser"
+fit_content = true
+scroll_active = false
+meta_underlined = false
+selection_enabled = true
+script = ExtResource("2_ny0ad")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ScrollContainer/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+focus_mode = 2
+theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+theme_override_font_sizes/bold_italics_font_size = 128
+theme_override_font_sizes/italics_font_size = 128
+theme_override_font_sizes/mono_font_size = 128
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ki5sd")
+bbcode_enabled = true
+text = "put a link in the search bar to get started"
+fit_content = true
+scroll_active = false
+meta_underlined = false
+selection_enabled = true
+script = ExtResource("2_ny0ad")

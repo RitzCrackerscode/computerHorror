@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://drl1jt2uca474"]
+
+[ext_resource type="Script" uid="uid://chxgnphnauipd" path="res://scripts/app.gd" id="1_0wu41"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0wu41"]
+
+[sub_resource type="Gradient" id="Gradient_ycrxt"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0wu41"]
+gradient = SubResource("Gradient_ycrxt")
+width = 100
+height = 100
+
+[node name="App" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1820.0
+offset_bottom = -980.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0wu41")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0wu41")
+icon = SubResource("GradientTexture2D_0wu41")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "asdasdasd"
+fit_content = true
+horizontal_alignment = 1

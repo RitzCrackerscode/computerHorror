@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://bjwutffgidcfc"]
+
+[ext_resource type="Script" uid="uid://b5nwsvsi7xam0" path="res://scenes/computer_screen.gd" id="1_gkxp2"]
+[ext_resource type="PackedScene" uid="uid://btnpdclceeqxb" path="res://scenes/computerinterface.tscn" id="1_ucd4v"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gkxp2"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hd5qy"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_gkxp2")
+emission_enabled = true
+emission = Color(0.06879827, 0.06879828, 0.06879828, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sdo7l"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_hd5qy")
+size = Vector2(1.778, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwtdv"]
+size = Vector3(1.778, 1, 0.001)
+
+[node name="ComputerScreen" type="StaticBody3D"]
+script = ExtResource("1_gkxp2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_sdo7l")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_rwtdv")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1920, 1080)
+
+[node name="computerinterface2d" parent="." instance=ExtResource("1_ucd4v")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2692315)
+fov = 122.27509

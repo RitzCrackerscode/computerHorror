@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckjjyxvvbxi6u"]
+
+[ext_resource type="PackedScene" uid="uid://bjwutffgidcfc" path="res://scenes/computer_screen.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://blbajuc46ghl4" path="res://scenes/character_body_3d.tscn" id="2_0wfyh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sugp2")
+
+[node name="ComputerScreen" parent="." node_paths=PackedStringArray("playerCharacter") instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05954671, 0.866941, -0.028865099)
+playerCharacter = NodePath("../CharacterBody3D")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6059697, -1.4663517, 0.34222412)
+use_collision = true
+size = Vector3(19.621597, 1, 24.781082)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("2_0wfyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21604013, 1.8973155)

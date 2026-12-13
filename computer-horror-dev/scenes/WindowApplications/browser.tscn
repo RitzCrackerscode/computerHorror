@@ -1,0 +1,117 @@
+[gd_scene load_steps=10 format=3 uid="uid://q5w4yerb6h1f"]
+
+[ext_resource type="PackedScene" uid="uid://drdq0jwc8k3wa" path="res://scenes/Window.tscn" id="1_guek2"]
+[ext_resource type="Script" uid="uid://cl80y34vm2o5h" path="res://scripts/windowApplicationsScripts/Browser.gd" id="2_xextj"]
+[ext_resource type="PackedScene" uid="uid://cnflv1d651id" path="res://scenes/Websites/startPage.tscn" id="3_q2uhw"]
+[ext_resource type="PackedScene" uid="uid://cy2e5bdbgncu7" path="res://scenes/Websites/testwebsite.tscn" id="3_wgeml"]
+[ext_resource type="PackedScene" uid="uid://70xtii1aiamk" path="res://scenes/Websites/anotherwebsite.tscn" id="5_rjc0v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgeml"]
+bg_color = Color(0.23573187, 0.23573193, 0.23573181, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ofwaj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjc0v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koulj"]
+bg_color = Color(0, 0.5254902, 0.8745098, 0.64705884)
+
+[node name="Window" instance=ExtResource("1_guek2")]
+
+[node name="WindowTitle" parent="VBoxContainer/Bar" index="1"]
+text = "Browser"
+
+[node name="Full" parent="VBoxContainer" index="1" node_paths=PackedStringArray("startpage")]
+script = ExtResource("2_xextj")
+startpage = NodePath("VBoxContainer/Websiteviewport/StartPage")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Full" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Full/VBoxContainer" index="0"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgeml")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Full/VBoxContainer/Panel" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton2" type="TextureButton" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer" index="0"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="TextureButton3" type="TextureButton" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer" index="1"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer" index="2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ofwaj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rjc0v")
+
+[node name="Black" type="Panel" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer/LineEdit" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Blue (Loading)" type="Panel" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer/LineEdit/Black" index="0"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 100.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_koulj")
+
+[node name="Loadingtimer" type="Timer" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer/LineEdit" index="1"]
+autostart = true
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Full/VBoxContainer/Panel/HBoxContainer" index="3"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Websiteviewport" type="Control" parent="VBoxContainer/Full/VBoxContainer" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartPage" parent="VBoxContainer/Full/VBoxContainer/Websiteviewport" index="0" instance=ExtResource("3_q2uhw")]
+layout_mode = 1
+
+[node name="TestWebsite" parent="VBoxContainer/Full/VBoxContainer/Websiteviewport" index="1" instance=ExtResource("3_wgeml")]
+visible = false
+layout_mode = 1
+secretRedirectDomainName = "676767676767"
+
+[node name="TestWebsite2" parent="VBoxContainer/Full/VBoxContainer/Websiteviewport" index="2" instance=ExtResource("3_wgeml")]
+visible = false
+layout_mode = 1
+link = "ihatejacob"
+secretRedirectDomainName = "676767676767"
+
+[node name="anotherwebsite" parent="VBoxContainer/Full/VBoxContainer/Websiteviewport" index="3" instance=ExtResource("5_rjc0v")]
+visible = false
+layout_mode = 1
+link = "676767676767"

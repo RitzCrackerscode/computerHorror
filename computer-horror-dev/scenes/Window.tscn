@@ -1,0 +1,102 @@
+[gd_scene load_steps=5 format=3 uid="uid://drdq0jwc8k3wa"]
+
+[ext_resource type="Script" uid="uid://orv6fxrarxbx" path="res://scripts/Window.gd" id="1_n375k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gd0sp"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n375k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85sac"]
+
+[node name="Window" type="Control" groups=["ComputerWindow"]]
+z_as_relative = false
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n375k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Bar" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+mouse_filter = 1
+mouse_behavior_recursive = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gd0sp")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Bar"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
+
+[node name="TabDraggingPanel" type="Panel" parent="VBoxContainer/Bar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Bar/HBoxContainer"]
+z_index = -1
+layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
+
+[node name="MinimizeWindowButton" type="Button" parent="VBoxContainer/Bar/HBoxContainer/HBoxContainer2"]
+z_index = 5
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n375k")
+text = "-"
+
+[node name="AutoResizeWindowButton" type="Button" parent="VBoxContainer/Bar/HBoxContainer/HBoxContainer2"]
+z_index = 4
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n375k")
+text = "O"
+
+[node name="CloseWindowButton" type="Button" parent="VBoxContainer/Bar/HBoxContainer/HBoxContainer2"]
+z_index = 4
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n375k")
+text = "X"
+
+[node name="WindowTitle" type="RichTextLabel" parent="VBoxContainer/Bar"]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Placeholder
+"
+
+[node name="Full" type="Panel" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_85sac")
+
+[connection signal="button_up" from="VBoxContainer/Bar/HBoxContainer/HBoxContainer2/MinimizeWindowButton" to="." method="_on_minimize_window_button_button_up"]
+[connection signal="button_up" from="VBoxContainer/Bar/HBoxContainer/HBoxContainer2/AutoResizeWindowButton" to="." method="_on_auto_resize_window_button_button_up"]
+[connection signal="button_up" from="VBoxContainer/Bar/HBoxContainer/HBoxContainer2/CloseWindowButton" to="." method="_on_close_window_button_button_up"]

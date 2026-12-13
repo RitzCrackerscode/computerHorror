@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://cxmsqv5a28gbe"]
+
+[ext_resource type="PackedScene" uid="uid://drdq0jwc8k3wa" path="res://scenes/Window.tscn" id="1_dpf4n"]
+[ext_resource type="Script" uid="uid://4septrh8sah6" path="res://scripts/windowApplicationsScripts/notes.gd" id="2_0ipuc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ipuc"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpf4n"]
+bg_color = Color(0.8089983, 0.8089983, 0.80899817, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dpf4n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ipuc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmxw0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gkp0"]
+
+[node name="Window" instance=ExtResource("1_dpf4n")]
+offset_right = -1620.0
+offset_bottom = -780.0
+
+[node name="WindowTitle" parent="VBoxContainer/Bar" index="1"]
+text = "Notes"
+
+[node name="Full" parent="VBoxContainer" index="1"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ipuc")
+
+[node name="VScrollBar" type="VScrollBar" parent="VBoxContainer/Full" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/scroll = SubResource("StyleBoxFlat_dpf4n")
+theme_override_styles/grabber = SubResource("StyleBoxEmpty_dpf4n")
+theme_override_styles/grabber_highlight = SubResource("StyleBoxEmpty_0ipuc")
+theme_override_styles/grabber_pressed = SubResource("StyleBoxEmpty_lmxw0")
+script = ExtResource("2_0ipuc")
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/Full/VScrollBar" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7gkp0")
+caret_blink = true
