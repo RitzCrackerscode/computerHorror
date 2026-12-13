@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://3a8dnc4ugci1"]
+
+[ext_resource type="PackedScene" uid="uid://ci13n45aa2q8d" path="res://assets/computerscreen.glb" id="1_hj2ie"]
+[ext_resource type="PackedScene" uid="uid://bjwutffgidcfc" path="res://scenes/computer_screen.tscn" id="2_byww2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fy3o"]
+
+[node name="computerscreen" instance=ExtResource("1_hj2ie")]
+
+[node name="Plane" parent="." index="0"]
+transform = Transform3D(-3.995221e-08, 0.572, -2.2467654e-08, 0, -2.5002915e-08, -0.514, -0.914, -2.5002915e-08, 9.820924e-16, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_6fy3o")
+
+[node name="ComputerScreen" parent="." index="1" instance=ExtResource("2_byww2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.06432378, 0, 0)
